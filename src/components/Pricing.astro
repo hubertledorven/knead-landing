@@ -1,48 +1,29 @@
 ---
-import BlackFriday from './BlackFriday.astro';
-import { bfLienSignup } from '../data/blackFriday';
-// Black Friday (19/11 → 30/11, heure de Paris) : montants remisés affichés et
-// boutons envoyés vers l'application par le script de BlackFriday.astro.
-// Avec le code, pas d'essai Stripe (paiement immédiat, décision du 18/11/2026) :
-// pendant la fenêtre, « 1 mois offert » et les notes d'essai sont masqués
-// ([data-bf-cache]) et les boutons disent « Profiter du −50 % » ([data-bf-cta]).
-// Libellés des montants et du bouton : texte du fondateur du 19/11/2026.
-// 20/11/2026 : pendant la fenêtre, « soit −20 % » de l'annuel est masqué (seule
-// la remise −50 % se lit, le prix annuel reste) ; les boutons vont à
-// l'inscription puis au Checkout annuel remisé (#signup?plan=…&offre=blackfriday).
-// Hors fenêtre, Équipe passe aussi par l'inscription puis le Checkout
-// automatique (mois offert) : plus de Payment Link Stripe, qui rattachait le
-// paiement au compte par l'email seul.
 const signup = 'https://app.kneadmanager.com/#signup';
+// Équipe passe par l'inscription puis le Checkout automatique (mois offert) :
+// plus de Payment Link Stripe, qui rattachait le paiement au compte par l'email seul.
 const signupEquipe = `${signup}?plan=team&billing=monthly`;
 const check = 'M20 6L9 17l-5-5';
-const bfCta = 'Profiter du −50\u00a0%';
 const formules = [
   {
     nom: 'Solo',
     etiquette: 'Populaire',
     prix: '49',
-    annuel: 'ou 470 €/an',
-    remiseAnnuelle: ', soit −20 %',
-    blackFriday: 'Black Friday : 235 € la première année au lieu de 470 €, ou 24,50 € le premier mois',
+    annuel: 'ou 470 €/an, soit −20 %',
     pointsForts: ['1 utilisateur', '15 scans IA par mois (factures et recettes)', 'Recettes, coûts et marges', 'Import des commandes Shopify en un clic', 'Support par email'],
     cta: 'Essai gratuit 7 jours',
     href: signup,
-    hrefBlackFriday: bfLienSignup('solo'),
     note: "Aucune carte bancaire pour l'essai de 7 jours.",
     vedette: true,
   },
   {
     nom: 'Équipe',
     prix: '89',
-    annuel: 'ou 854 €/an',
-    remiseAnnuelle: ', soit −20 %',
-    blackFriday: 'Black Friday : 427 € la première année au lieu de 854 €, ou 44,50 € le premier mois',
+    annuel: 'ou 854 €/an, soit −20 %',
     offre: "Offre de lancement : 1 mois offert",
     pointsForts: ['Toutes les fonctionnalités Solo', '20 scans IA par jour (factures et recettes)', 'Comptes pour votre équipe', 'Support prioritaire'],
     cta: 'Commencer, 1 mois offert',
     href: signupEquipe,
-    hrefBlackFriday: bfLienSignup('team'),
     note: 'Carte bancaire demandée à la souscription. Aucun débit avant 30 jours, annulation en un clic.',
   },
   {
@@ -57,7 +38,6 @@ const formules = [
 <section class="pricing" id="tarifs">
   <div class="wrap">
     <h2 data-reveal>Commencez seul, ajoutez votre équipe quand vous voulez</h2>
-    <BlackFriday variante="tarifs" />
 
     <div class="grid">
       {formules.map((f) => (
@@ -68,14 +48,8 @@ const formules = [
             {f.prix
               ? <p class="price">{f.prix}&nbsp;€<small>/mois</small></p>
               : <p class="price quote">Sur devis</p>}
-            <p class="year">{f.annuel}{f.remiseAnnuelle && <span data-bf-cache>{f.remiseAnnuelle}</span>}</p>
-            {f.offre && <p class="offer" data-bf-cache={f.blackFriday ? '' : undefined}>{f.offre}</p>}
-            {f.blackFriday && (
-              <p class="bf-prix" data-bf hidden>
-                <span>{f.blackFriday}</span>
-                <span class="bf-mode">Code BLACKFRIDAY appliqué automatiquement, paiement aujourd'hui.</span>
-              </p>
-            )}
+            <p class="year">{f.annuel}</p>
+            {f.offre && <p class="offer">{f.offre}</p>}
           </div>
           <ul>
             {f.pointsForts.map((p) => (
@@ -86,8 +60,8 @@ const formules = [
             ))}
           </ul>
           <div class="foot">
-            <a href={f.href} data-bf-href={f.hrefBlackFriday} data-bf-cta={f.blackFriday ? bfCta : undefined} class:list={['btn', { 'btn-gold': f.vedette, 'btn-line': !f.vedette }]}>{f.cta}</a>
-            {f.note && <p class="note" data-bf-cache={f.blackFriday ? '' : undefined}>{f.note}</p>}
+            <a href={f.href} class:list={['btn', { 'btn-gold': f.vedette, 'btn-line': !f.vedette }]}>{f.cta}</a>
+            {f.note && <p class="note">{f.note}</p>}
           </div>
         </article>
       ))}
@@ -107,9 +81,6 @@ const formules = [
   .price small { font-family: var(--sans); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
   .quote { font-size: 2.5rem; line-height: 1.3; }
   .year { margin-top: 6px; font-size: 1rem; color: var(--ink-2); }
-  .bf-prix { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--gold); border-radius: var(--radius); font-size: .9375rem; font-weight: 600; line-height: 1.4; color: var(--navy); background: #fff; }
-  .bf-prix[hidden] { display: none; }
-  .bf-mode { font-size: .8125rem; font-weight: 400; color: var(--ink-2); }
   .offer { margin-top: 12px; font-size: 1rem; font-weight: 600; color: var(--gold-ink); }
   .head { padding-bottom: 24px; }
   ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
