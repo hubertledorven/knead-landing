@@ -12,10 +12,13 @@ import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.astro';
+import { textes } from '../i18n';
+const t = textes('fr').pages.accueil;
 ---
 <Base
-  title="Knead — Logiciel de gestion pour pâtissiers : coûts, marges, commandes"
-  description="Le logiciel de gestion conçu par un chef pâtissier : scan de factures, coût de revient, marges en temps réel, commandes et planning. Essai gratuit 7 jours, sans CB."
+  title={t.titre}
+  description={t.description}
+  lang="fr"
 >
   <Header />
   <main id="contenu">

@@ -1,43 +1,25 @@
 ---
-const signup = 'https://app.kneadmanager.com/#signup';
-// Équipe passe par l'inscription puis le Checkout automatique (mois offert) :
-// plus de Payment Link Stripe, qui rattachait le paiement au compte par l'email seul.
-const signupEquipe = `${signup}?plan=team&billing=monthly`;
+import { textes, type Langue } from '../i18n';
+import { lienInscription, MAILTO_CONTACT } from '../lib/liens';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).tarifs;
 const check = 'M20 6L9 17l-5-5';
-const formules = [
-  {
-    nom: 'Solo',
-    etiquette: 'Populaire',
-    prix: '49',
-    annuel: 'ou 470 €/an, soit −20 %',
-    pointsForts: ['1 utilisateur', '15 scans IA par mois (factures et recettes)', 'Recettes, coûts et marges', 'Import des commandes Shopify en un clic', 'Support par email'],
-    cta: 'Essai gratuit 7 jours',
-    href: signup,
-    note: "Aucune carte bancaire pour l'essai de 7 jours.",
-    vedette: true,
-  },
-  {
-    nom: 'Équipe',
-    prix: '89',
-    annuel: 'ou 854 €/an, soit −20 %',
-    offre: "Offre de lancement : 1 mois offert",
-    pointsForts: ['Toutes les fonctionnalités Solo', '20 scans IA par jour (factures et recettes)', 'Comptes pour votre équipe', 'Support prioritaire'],
-    cta: 'Commencer, 1 mois offert',
-    href: signupEquipe,
-    note: 'Carte bancaire demandée à la souscription. Aucun débit avant 30 jours, annulation en un clic.',
-  },
-  {
-    nom: 'Multi-boutiques',
-    annuel: 'Réseaux et franchises',
-    pointsForts: ['Toutes les fonctionnalités Équipe', 'Utilisateurs illimités', 'Boutiques illimitées', 'Accompagnement dédié'],
-    cta: 'Demander un devis',
-    href: 'mailto:contact@kneadmanager.com',
-  },
+const { solo, equipe, multi } = t.formules;
+type Formule = {
+  nom: string; etiquette?: string; prix?: string; annuel: string; offre?: string;
+  pointsForts: string[]; cta: string; href: string; note?: string; vedette?: boolean;
+};
+const formules: Formule[] = [
+  { ...solo, href: lienInscription(), vedette: true },
+  // Équipe : inscription puis Checkout automatique du plan (mois offert).
+  { ...equipe, href: lienInscription({ plan: 'team', billing: 'monthly' }) },
+  { ...multi, href: MAILTO_CONTACT },
 ];
 ---
 <section class="pricing" id="tarifs">
   <div class="wrap">
-    <h2 data-reveal>Commencez seul, ajoutez votre équipe quand vous voulez</h2>
+    <h2 data-reveal>{t.titre}</h2>
 
     <div class="grid">
       {formules.map((f) => (
@@ -46,8 +28,8 @@ const formules = [
           <div class="head">
             <h3>{f.nom}</h3>
             {f.prix
-              ? <p class="price">{f.prix}&nbsp;€<small>/mois</small></p>
-              : <p class="price quote">Sur devis</p>}
+              ? <p class="price">{t.prixAvant}{f.prix}{t.prixApres}<small>{t.parMois}</small></p>
+              : <p class="price quote">{t.surDevis}</p>}
             <p class="year">{f.annuel}</p>
             {f.offre && <p class="offer">{f.offre}</p>}
           </div>
@@ -66,7 +48,7 @@ const formules = [
         </article>
       ))}
     </div>
-    <p class="after" data-reveal>Annulation à tout moment. Base de données hébergée à Paris.</p>
+    <p class="after" data-reveal>{t.apres}</p>
   </div>
 </section>
 

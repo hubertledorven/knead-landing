@@ -2,14 +2,19 @@
 import { Image } from 'astro:assets';
 import InstagramIcon from './InstagramIcon.astro';
 import { temoignages } from '../data/temoignages';
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
 
 const t = temoignages.find((x) => x.enAvant) ?? temoignages[0];
 // Reprend les trois bénéfices de la citation : chacun se surligne dans le texte quand son élément du bandeau apparaît.
-const avantages = [
-  { titre: 'Gain de temps', texte: 'Photographiez la facture, rien à ressaisir.', passage: 'gagner du temps', icone: 'M12 6a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM12 9.500v4l2.500 1.500M9.500 2.500h5M12 2.500V6M18.500 6.500 17.200 7.800' },
-  { titre: 'Clarté', texte: 'Le coût de chaque recette, au centime.', passage: 'voir plus clair', icone: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21' },
-  { titre: 'Marges contrôlées', texte: 'Un prix change, vos marges se recalculent.', passage: 'ne pas travailler à perte', icone: 'M3 17l6-6 4 4 8-8M15.500 7H21v5.500' },
+// Textes : src/i18n (preuve.avantages) ; ici, l'icône de chacun, dans le même ordre.
+const icones = [
+  'M12 6a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM12 9.500v4l2.500 1.500M9.500 2.500h5M12 2.500V6M18.500 6.500 17.200 7.800',
+  'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21',
+  'M3 17l6-6 4 4 8-8M15.500 7H21v5.500',
 ];
+const avantages = textes(lang).preuve.avantages.map((a, i) => ({ ...a, icone: icones[i] }));
 // Découpe la citation : les indices impairs sont les passages à surligner.
 const morceaux = (t?.extrait ?? t?.citation ?? '').split(new RegExp(`(${avantages.map((a) => a.passage).join('|')})`));
 ---

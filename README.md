@@ -16,8 +16,9 @@ npm run dev    # http://localhost:4321
 
 | Quoi | Où |
 |---|---|
-| Sections de la page d'accueil | `src/components/`, assemblées dans `src/pages/index.astro` |
-| Questions de la FAQ | `src/data/faq.ts` (le texte et les données pour Google en sont générés) |
+| Textes de l'accueil, de l'en-tête, du pied de page et de la 404 | `src/i18n/fr.ts` (FAQ comprise : le texte et les données pour Google en sont générés) |
+| Liens d'inscription vers l'app, adresse de contact | `src/lib/liens.ts` |
+| Sections de la page d'accueil (mise en page, images) | `src/components/`, assemblées dans `src/pages/index.astro` |
 | Témoignages | `src/data/temoignages.ts` |
 | Couleurs, polices, espacements | `src/styles/global.css` |
 | Pages fixes (mentions légales, désabonnement, `robots.txt`, `sitemap.xml`) | `public/` |

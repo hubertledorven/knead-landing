@@ -7,82 +7,86 @@ import semaineMobile from '../assets/benefice-semaine-mobile.png';
 import alerte from '../assets/benefice-alerte.png';
 import aCommander from '../assets/benefice-a-commander.png';
 
-const signup = 'https://app.kneadmanager.com/#signup';
-const aussi = ['Seuil de rentabilité', 'Devis et factures', 'Suivi des pertes', 'Hygiène et PMS', 'Assistant intégré'];
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+import { lienInscription } from '../lib/liens';
+const t = textes(lang).benefices;
+const signup = lienInscription();
 const tailles = '(max-width: 1000px) 720px, 680px';
 ---
 <section class="benefits" id="benefices">
   <div class="wrap">
-    <h2 data-reveal>Ce que Knead change dans votre semaine</h2>
+    <h2 data-reveal>{t.titre}</h2>
 
     <div class="stack">
       <article class="card" style="--i:0" data-reveal>
         <div class="text">
-          <h3>Photographiez la facture, vos prix se mettent à jour</h3>
-          <p>Knead lit la facture et met vos fiches à jour.</p>
+          <h3>{t.facture.titre}</h3>
+          <p>{t.facture.texte}</p>
         </div>
         <div class="stage" data-demo="facture">
           <div class="capture">
-            <Image src={scan} alt="Résultat du scan d'une facture dans Knead : quatre ingrédients détectés, dont le beurre de tourage en hausse de 0,85 € et la crème de 0,15 €." widths={[750, 1500]} sizes={tailles} format="webp" quality={90} />
+            <Image src={scan} alt={t.facture.alt} widths={[750, 1500]} sizes={tailles} format="webp" quality={90} />
             <span class="cache" aria-hidden="true"></span>
             <span class="balayage" aria-hidden="true"></span>
           </div>
-          <p class="pastille" aria-hidden="true"><span>Beurre de tourage</span><b class="hausse">+0,85&nbsp;€/kg</b></p>
+          <p class="pastille" aria-hidden="true"><span>{t.facture.pastilleNom}</span><b class="hausse">{t.facture.pastilleValeur}</b></p>
         </div>
       </article>
 
       <article class="card" style="--i:1" data-reveal>
         <div class="text">
-          <h3>Repérez ce qui vous fait perdre de l'argent</h3>
-          <p>Temps de travail et pertes compris.</p>
+          <h3>{t.marges.titre}</h3>
+          <p>{t.marges.texte}</p>
         </div>
         <div class="stage" data-demo="marges">
           <div class="capture">
-            <Image src={marge} alt="Fiche d'un entremets dans Knead : coût total 33,48 €, prix de vente 30 €, marge de −3,48 € par pièce." widths={[600, 860, 1720]} sizes="(max-width: 640px) 600px, 860px" format="webp" quality={90} />
+            <Image src={marge} alt={t.marges.alt} widths={[600, 860, 1720]} sizes="(max-width: 640px) 600px, 860px" format="webp" quality={90} />
             <span class="cercle cercle-marge" aria-hidden="true"></span>
           </div>
-          <p class="pastille grande perte" aria-hidden="true"><span>Marge par entremets</span><b class="marge">−3,48&nbsp;€</b></p>
+          <p class="pastille grande perte" aria-hidden="true"><span>{t.marges.pastilleNom}</span><b class="marge">{t.marges.pastilleValeur}</b></p>
         </div>
       </article>
 
       <article class="card" style="--i:2" data-reveal>
         <div class="text">
-          <h3>Votre semaine de production, jour par jour</h3>
-          <p>Chaque commande au bon jour.</p>
+          <h3>{t.semaine.titre}</h3>
+          <p>{t.semaine.texte}</p>
         </div>
         <div class="stage" data-demo="semaine">
           <div class="capture ecran">
-            <Image src={semaine} alt="Production de la semaine dans Knead : chaque jour, les recettes à produire et leurs quantités." widths={[720, 1440]} sizes={tailles} format="webp" quality={90} />
+            <Image src={semaine} alt={t.semaine.alt} widths={[720, 1440]} sizes={tailles} format="webp" quality={90} />
           </div>
           <div class="telephone">
-            <Image src={semaineMobile} alt="Le planning de production de Knead affiché sur téléphone." widths={[240, 480]} sizes="(max-width: 640px) 240px, 210px" format="webp" quality={90} />
+            <Image src={semaineMobile} alt={t.semaine.altTelephone} widths={[240, 480]} sizes="(max-width: 640px) 240px, 210px" format="webp" quality={90} />
           </div>
         </div>
       </article>
 
       <article class="card" style="--i:3" data-reveal>
         <div class="text">
-          <h3>Prévenu avant la rupture</h3>
-          <p>Une commande dépasse votre stock&nbsp;? Knead vous dit quoi racheter.</p>
+          <h3>{t.stocks.titre}</h3>
+          <p>{t.stocks.texte}</p>
         </div>
         <div class="stage" data-demo="stocks">
           <div class="capture">
-            <Image src={alerte} alt="Alerte de Knead à l'enregistrement d'une commande : stock insuffisant, 100 g de poudre d'amande manquants." widths={[600, 820, 1640]} sizes="(max-width: 640px) 600px, 820px" format="webp" quality={90} />
+            <Image src={alerte} alt={t.stocks.alt} widths={[600, 820, 1640]} sizes="(max-width: 640px) 600px, 820px" format="webp" quality={90} />
             <span class="cercle cercle-alerte" aria-hidden="true"></span>
           </div>
           <div class="liste">
-            <Image src={aCommander} alt="Liste « À commander » : 100 g de poudre d'amande et 250 g de sucre semoule." widths={[420, 840]} sizes="420px" format="webp" quality={90} />
+            <Image src={aCommander} alt={t.stocks.altListe} widths={[420, 840]} sizes="420px" format="webp" quality={90} />
           </div>
         </div>
       </article>
     </div>
 
     <div class="after">
-      <p class="aussi" data-reveal>Et aussi</p>
+      <p class="aussi" data-reveal>{t.etAussi}</p>
       <ul class="pills">
-        {aussi.map((a) => <li data-reveal>{a}</li>)}
+        {t.aussi.map((a) => <li data-reveal>{a}</li>)}
       </ul>
-      <div data-reveal><a href={signup} class="btn">Essai gratuit 7 jours</a></div>
+      <div data-reveal><a href={signup} class="btn">{t.cta}</a></div>
     </div>
   </div>
 </section>

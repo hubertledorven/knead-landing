@@ -1,12 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/hubert.jpg';
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).histoire;
 ---
 <section class="guide" id="histoire">
   <div class="wrap grid">
     <Image
       src={photo}
-      alt="Hubert Le Dorven en train de pocher la crème d'un Saint-Honoré dans son laboratoire"
+      alt={t.photoAlt}
       widths={[400, 600, 800]}
       sizes="(max-width: 860px) 100vw, 440px"
       format="webp"
@@ -14,11 +18,9 @@ import photo from '../assets/hubert.jpg';
       data-reveal
     />
     <div class="copy" data-reveal>
-      <h2>17 ans en pâtisserie.<br>17 ans à détester Excel.</h2>
-      <p>Pendant des années, je n'ai jamais su précisément ma marge sur chaque création. Mes food costs, je les faisais le dimanche soir, en pestant.</p>
-      <p>Travailler seul, c'est aussi gérer les stocks, les commandes, la production et les factures. Tout, en même temps.</p>
-      <p>Alors j'ai construit l'outil que j'aurais voulu avoir&nbsp;: je photographie une facture, mes ingrédients se mettent à jour et mes marges se recalculent.</p>
-      <p class="sign"><strong>Hubert Le Dorven</strong><br>Pâtissier depuis 17 ans, fondateur de Knead</p>
+      <h2>{t.titreLignes[0]}<br>{t.titreLignes[1]}</h2>
+      {t.paragraphes.map((p) => <p>{p}</p>)}
+      <p class="sign"><strong>{t.signatureNom}</strong><br>{t.signatureRole}</p>
     </div>
   </div>
 </section>

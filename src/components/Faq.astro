@@ -1,5 +1,10 @@
 ---
-import { faq } from '../data/faq';
+import { textes, type Langue } from '../i18n';
+import { MAILTO_CONTACT } from '../lib/liens';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).faq;
+const faq = t.questions;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -14,7 +19,7 @@ const schema = {
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="head">
-      <h2 data-reveal>Vos questions, avant de vous lancer</h2>
+      <h2 data-reveal>{t.titre}</h2>
     </div>
     <div class="list" data-reveal>
       {faq.map((f, i) => (
@@ -24,7 +29,7 @@ const schema = {
         </details>
       ))}
     </div>
-    <p class="contact" data-reveal>Une autre question&nbsp;? <a href="mailto:contact@kneadmanager.com">Écrivez-nous</a></p>
+    <p class="contact" data-reveal>{t.autreQuestion}<a href={MAILTO_CONTACT}>{t.ecrivezNous}</a></p>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </section>

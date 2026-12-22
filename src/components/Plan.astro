@@ -4,15 +4,21 @@ import facture from '../assets/etape-facture-recadree.png';
 import recette from '../assets/etape-recette-recadree.png';
 import prix from '../assets/etape-prix.png';
 
-const etapes = [
-  { titre: 'Photographiez vos factures', texte: 'Vos ingrédients et vos prix se créent tout seuls. Rien à ressaisir.', image: facture, telephone: true, alt: "Knead sur téléphone : le bouton Photographier pour scanner une facture fournisseur." },
-  { titre: 'Ajoutez vos recettes', texte: 'Scannez-les ou saisissez-les. Knead calcule le coût de chacune, au centime.', image: recette, etroit: true, alt: "Ingrédients d'une recette dans Knead, chacun avec sa quantité en grammes." },
-  { titre: 'Ajustez vos prix', texte: 'Vous voyez ce qui rapporte et ce qui coûte, et vous décidez en connaissance de cause.', image: prix, alt: "Analyse recette par recette dans Knead : l'entremets perd 3,48 € par pièce, soit −12 % de marge ; le flan, la tarte citron et le saint-honoré sont à plus de 50 % de marge." },
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).etapes;
+// Textes : src/i18n (etapes.liste) ; ici, l'image et sa mise en page, dans le même ordre.
+const visuels = [
+  { image: facture, telephone: true },
+  { image: recette, etroit: true },
+  { image: prix },
 ];
+const etapes = t.liste.map((e, i) => ({ ...e, ...visuels[i] }));
 ---
 <section class="plan">
   <div class="wrap">
-    <h2 data-reveal>Vos vraies marges en trois étapes</h2>
+    <h2 data-reveal>{t.titre}</h2>
     <ol>
       <div class="rail" aria-hidden="true"><i class="plein"></i><i class="point"></i></div>
       {etapes.map((e, i) => (
