@@ -1,16 +1,21 @@
 ---
-const signup = 'https://app.kneadmanager.com/#signup';
+import { textes, type Langue } from '../i18n';
+import { lienInscription } from '../lib/liens';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).ctaFinal;
+const signup = lienInscription();
 ---
 <section class="final">
   <div class="wrap">
     <div class="box" data-reveal>
       <div>
-        <h2>Combien vous rapporte vraiment votre meilleure vente&nbsp;?</h2>
-        <p>Faites le calcul avec vos propres factures, pendant 7 jours gratuits.</p>
+        <h2>{t.titre}</h2>
+        <p>{t.texte}</p>
       </div>
       <div class="action">
-        <a href={signup} class="btn btn-gold">Essai gratuit 7 jours</a>
-        <p class="note">Sans carte bancaire. Sans installation.</p>
+        <a href={signup} class="btn btn-gold">{t.cta}</a>
+        <p class="note">{t.note}</p>
       </div>
     </div>
   </div>

@@ -2,31 +2,33 @@
 import { Image } from 'astro:assets';
 import capture from '../assets/hero-mon-matin.png';
 import gateau from '../assets/gateau-hero.jpg';
-
-const signup = 'https://app.kneadmanager.com/#signup';
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+import { lienInscription } from '../lib/liens';
+const t = textes(lang).hero;
+const signup = lienInscription();
 ---
 <section class="hero">
   <!-- Décor : facture à gauche, gâteau et marge à droite. Exemples illustratifs, à aligner sur l'app réelle. -->
   <div class="deco ticket" aria-hidden="true">
     <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg></span>
-    <p class="ticket-title">Facture fournisseur</p>
-    <p class="ticket-row"><span>Beurre de tourage</span><b>9,85&nbsp;€/kg</b></p>
-    <p class="ticket-row"><span>Crème 35&nbsp;%</span><b>4,35&nbsp;€/L</b></p>
-    <p class="ticket-row"><span>Chocolat noir 70&nbsp;%</span><b>13,50&nbsp;€/kg</b></p>
+    <p class="ticket-title">{t.factureTitre}</p>
+    {t.factureLignes.map((l) => <p class="ticket-row"><span>{l.nom}</span><b>{l.prix}</b></p>)}
   </div>
   <div class="deco cake" aria-hidden="true">
     <div class="ring">
       <Image src={gateau} alt="" widths={[144, 288]} sizes="144px" format="webp" />
     </div>
-    <p class="badge"><span>Création</span><b>+39,50&nbsp;€</b></p>
+    <p class="badge"><span>{t.badgeNom}</span><b>{t.badgeValeur}</b></p>
   </div>
 
   <div class="wrap copy">
-    <p class="eyebrow">Conçu par un pâtissier, pour les pâtissier·ères</p>
-    <h1>Sachez enfin ce que chaque gâteau <span class="mark">vous rapporte.</span></h1>
-    <p class="lead">Photographiez vos factures&nbsp;: Knead met vos prix d'achat à jour et recalcule la marge de chaque recette.</p>
-    <a href={signup} class="btn">Essai gratuit 7 jours</a>
-    <p class="note">Sans carte bancaire. Sans installation.</p>
+    <p class="eyebrow">{t.surtitre}</p>
+    <h1>{t.titreDebut}<span class="mark">{t.titreMarque}</span></h1>
+    <p class="lead">{t.chapeau}</p>
+    <a href={signup} class="btn">{t.cta}</a>
+    <p class="note">{t.note}</p>
   </div>
 
   <div class="band">
@@ -35,7 +37,7 @@ const signup = 'https://app.kneadmanager.com/#signup';
       <div class="shot">
         <Image
           src={capture}
-          alt="Tableau de bord Knead : production du jour, commandes à venir et stocks à commander"
+          alt={t.captureAlt}
           widths={[640, 960, 1152, 1600, 2304]}
           sizes="(max-width: 760px) 720px, (max-width: 1200px) 100vw, 1152px"
           format="webp"

@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
+import { BALISES, textes, type Langue } from '../i18n';
 
 interface Props {
   title: string;
@@ -13,17 +14,21 @@ interface Props {
   imageAlt?: string;
   /** « article » pour un billet de blog. */
   type?: 'website' | 'article';
+  /** Langue de la page : `<html lang>`, `og:locale` et textes du gabarit. Français par défaut. */
+  lang?: Langue;
 }
+const { lang = 'fr' } = Astro.props;
+const t = textes(lang).base;
 const {
   title, description, noindex = false, type = 'website',
   image = '/partage.jpg',
-  imageAlt = "Knead, logiciel de gestion pour la pâtisserie : sachez enfin ce que chaque gâteau vous rapporte.",
+  imageAlt = t.imagePartageAlt,
 } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={BALISES[lang].html}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +37,7 @@ const imageUrl = new URL(image, Astro.site).href;
   {noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={pageUrl}>}
   <meta property="og:type" content={type}>
   <meta property="og:site_name" content="Knead">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale" content={BALISES[lang].ogLocale}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={pageUrl}>
@@ -54,7 +59,7 @@ const imageUrl = new URL(image, Astro.site).href;
 </head>
 <body>
   <!-- Chaque page utilisant ce gabarit donne id="contenu" à son <main>. -->
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu">{t.allerAuContenu}</a>
   <slot />
   <script is:inline>
     // Une fois affiché, un bloc le reste. Ceux qui entrent ensemble arrivent l'un après l'autre. data-reveal="lent" espace davantage cette arrivée.

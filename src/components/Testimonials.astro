@@ -2,8 +2,12 @@
 import { Image } from 'astro:assets';
 import InstagramIcon from './InstagramIcon.astro';
 import { temoignages } from '../data/temoignages';
-
-const signup = 'https://app.kneadmanager.com/#signup';
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+import { lienInscription } from '../lib/liens';
+const t = textes(lang).temoignages;
+const signup = lienInscription();
 
 // Avec une ou deux citations, pas de panneau : les cartes restent côte à côte.
 const panneau = temoignages.length >= 4;
@@ -11,7 +15,7 @@ const panneau = temoignages.length >= 4;
 {temoignages.length > 0 && (
   <section class="testimonials">
     <div class="wrap">
-      <h2 data-reveal>Ce qu'en disent celles et ceux qui l'utilisent</h2>
+      <h2 data-reveal>{t.titre}</h2>
       <div class:list={['wall', { panneau }]}>
         {temoignages.map((t) => (
           <figure class="item" data-reveal>
@@ -27,8 +31,8 @@ const panneau = temoignages.length >= 4;
         ))}
       </div>
       <div class="action" data-reveal>
-        <p>À vous d'essayer.</p>
-        <a href={signup} class="btn">Essai gratuit 7 jours</a>
+        <p>{t.aVous}</p>
+        <a href={signup} class="btn">{t.cta}</a>
       </div>
     </div>
   </section>

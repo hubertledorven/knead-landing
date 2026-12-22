@@ -1,18 +1,23 @@
 ---
-const signup = 'https://app.kneadmanager.com/#signup';
+import { textes, type Langue } from '../i18n';
+interface Props { lang?: Langue }
+const { lang = 'fr' } = Astro.props;
+import { lienInscription } from '../lib/liens';
+const t = textes(lang).header;
+const signup = lienInscription();
 const surLeBlog = Astro.url.pathname.startsWith('/blog');
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="brand">Knead<span>.</span></a>
-    <nav class="links" id="site-nav" aria-label="Navigation principale">
-      <a href="/#benefices">Fonctionnalités</a>
-      <a href="/#tarifs">Tarifs</a>
-      <a href="/blog/" aria-current={surLeBlog ? 'page' : undefined}>Blog</a>
-      <a href="/#faq">FAQ</a>
+    <nav class="links" id="site-nav" aria-label={t.navigation}>
+      <a href="/#benefices">{t.fonctionnalites}</a>
+      <a href="/#tarifs">{t.tarifs}</a>
+      <a href="/blog/" aria-current={surLeBlog ? 'page' : undefined}>{t.blog}</a>
+      <a href="/#faq">{t.faq}</a>
     </nav>
-    <a href={signup} class="btn btn-sm">Essai gratuit</a>
-    <button class="toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+    <a href={signup} class="btn btn-sm">{t.essai}</a>
+    <button class="toggle" type="button" aria-label={t.ouvrirMenu} aria-expanded="false" aria-controls="site-nav">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
   </div>
